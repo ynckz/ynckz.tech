@@ -30,7 +30,7 @@
     .aliases = "ynckz / ckzyn / ункз",
 
     // верхнее меню
-    // soon = "1" -> при наведении текст меняется на "too lazy", клик погашен
+    // soon = "1" -> видимая подпись (soon), не ссылка
     .nav = [
         .{ .text = "contacts",   .url = "/",   .soon = "" },
         .{ .text = "projects",   .url = "",            .soon = "1" },

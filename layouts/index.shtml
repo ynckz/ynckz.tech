@@ -6,7 +6,8 @@
 
     <nav class="topnav">
       <ctx :loop="$page.custom.get('nav')">
-        <a href="$loop.it.get('url')" data-soon="$loop.it.get('soon')" :text="$loop.it.get('text')"></a>
+        <a :if="$loop.it.get('soon').eql('1').not()" href="$loop.it.get('url')" :text="$loop.it.get('text')"></a>
+        <span :if="$loop.it.get('soon').eql('1')" class="soon"><span :text="$loop.it.get('text')"></span><span class="soon-note"> (soon)</span></span>
       </ctx>
     </nav>
 
@@ -30,15 +31,18 @@
           <ctx :loop="$page.custom.get('contacts')">
             <div class="row">
               <span class="slash">/</span>
-              <a class="label" href="$loop.it.get('url')" target="_blank" rel="noopener" :text="$loop.it.get('service')"></a>
-              <span class="val" data-copy="$loop.it.get('copy')" :text="$loop.it.get('value')"></span>
+              <a :if="$loop.it.get('url').eql('').not()" class="label" href="$loop.it.get('url')" target="_blank" rel="noopener" :text="$loop.it.get('service')"></a>
+              <span :if="$loop.it.get('url').eql('')" class="label" :text="$loop.it.get('service')"></span>
+              <button class="val" type="button" title="Copy to clipboard" data-copy="$loop.it.get('copy')"><span class="sr-only">Copy <span :text="$loop.it.get('service')"></span>: </span><span data-display :text="$loop.it.get('value')"></span></button>
+              <span class="no-js-value" :text="$loop.it.get('copy')"></span>
               <span class="icon emoji" data-icon="$loop.it.get('icon')"></span>
             </div>
           </ctx>
         </div>
         <div class="sublinks">
           <ctx :loop="$page.custom.get('keys')">
-            <a href="$loop.it.get('url')" data-soon="$loop.it.get('soon')" :text="$loop.it.get('text')"></a>
+            <a :if="$loop.it.get('soon').eql('1').not()" href="$loop.it.get('url')" :text="$loop.it.get('text')"></a>
+            <span :if="$loop.it.get('soon').eql('1')" class="soon"><span :text="$loop.it.get('text')"></span><span class="soon-note"> (soon)</span></span>
           </ctx>
         </div>
       </section>
@@ -51,8 +55,10 @@
           <ctx :loop="$page.custom.get('money')">
             <div class="row">
               <span class="slash">/</span>
-              <a class="label" href="$loop.it.get('url')" target="_blank" rel="noopener" :text="$loop.it.get('service')"></a>
-              <span class="val" data-copy="$loop.it.get('copy')" :text="$loop.it.get('value')"></span>
+              <a :if="$loop.it.get('url').eql('').not()" class="label" href="$loop.it.get('url')" target="_blank" rel="noopener" :text="$loop.it.get('service')"></a>
+              <span :if="$loop.it.get('url').eql('')" class="label" :text="$loop.it.get('service')"></span>
+              <button class="val" type="button" title="Copy to clipboard" data-copy="$loop.it.get('copy')"><span class="sr-only">Copy <span :text="$loop.it.get('service')"></span>: </span><span data-display :text="$loop.it.get('value')"></span></button>
+              <span class="no-js-value" :text="$loop.it.get('copy')"></span>
               <span class="icon emoji" data-icon="$loop.it.get('icon')"></span>
             </div>
           </ctx>
@@ -66,13 +72,13 @@
         <div class="note" :text="$page.custom.get('badges_note')"></div>
         <div class="badges">
           <ctx :loop="$page.custom.get('badges')">
-            <a class="badge" data-badge="$loop.it.get('badge')" href="$loop.it.get('url')" target="_blank" rel="noopener" title="$loop.it.get('title')"></a>
+            <a class="badge" data-badge="$loop.it.get('badge')" href="$loop.it.get('url')" target="_blank" rel="noopener" title="$loop.it.get('title')" aria-label="$loop.it.get('title')"></a>
           </ctx>
         </div>
         <div class="note" :text="$page.custom.get('badges_mine_note')"></div>
         <div class="badges">
           <ctx :loop="$page.custom.get('badges_mine')">
-            <a class="badge" data-badge="$loop.it.get('badge')" href="$loop.it.get('url')" download="$loop.it.get('download')" title="$loop.it.get('title')"></a>
+            <a class="badge" data-badge="$loop.it.get('badge')" href="$loop.it.get('url')" download="$loop.it.get('download')" title="$loop.it.get('title')" aria-label="$loop.it.get('title')"></a>
           </ctx>
         </div>
       </section>
@@ -92,69 +98,32 @@
     </div>
   </div>
 </div>
+<div id="copy-status" class="copy-status" role="status" aria-live="polite"></div>
 <canvas class="camo" aria-hidden="true"></canvas>
 <canvas class="grain" aria-hidden="true"></canvas>
 <script>
-for (const a of document.querySelectorAll('a[href=""],a[href="#"]'))
-  a.addEventListener('click', e => e.preventDefault());
-
-// заглушки: при наведении текст меняется на "too lazy" (как "copied!" в .val),
-// ширина заперта, чтобы центр не прыгал. FOUT разведёт ширину запасного
-// шрифта (первые замки ставятся в метриках Segoe), поэтому после загрузки
-// шрифтов замки пересчитываются клон-замером
-const soonLinks = [...document.querySelectorAll('a[data-soon="1"]')];
-// честный замер однострочной ширины: живой бокс зажат флексом и прошлыми
-// замками, клон кладётся рядом и растёт свободно; nowrap даёт одну строку
-const measure = (a) => {
-  const c = a.cloneNode(true);
-  c.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;top:0;left:-99999px';
-  a.parentNode.appendChild(c);
-  const w = c.getBoundingClientRect().width;
-  c.remove();
-  return w;
-};
-const relockWidth = () => {
-  for (const a of soonLinks) {
-    if (a.matches(':hover')) continue;
-    const w = measure(a);
-    if (w > 0) a.style.width = w + 'px';
-  }
-};
-for (const a of soonLinks) {
-  a.style.textAlign = 'center';
-  a.style.whiteSpace = 'nowrap';
-  a.style.width = measure(a) + 'px';
-  const was = a.textContent;
-  a.addEventListener('mouseenter', () => { a.textContent = 'too lazy'; });
-  a.addEventListener('mouseleave', () => { a.textContent = was; });
-}
-// РЕЛОК ШИРИН: главный грабли — fonts.ready может разрешиться ДО того,
-// как шрифт вообще начал грузиться (скрипт исполняется в момент парсинга,
-// лоадов ещё ноль), и замер встанет по запасному шрифту. Поэтому сначала
-// форсируем загрузку faces через fonts.load() и релоким после неё;
-// ready/load — страховка, повторный релок ничего не ломает
-// assets.css приезжает асинхронно (preload → stylesheet): @font-face появляются
-// уже ПОСЛЕ первого рендера, поэтому ловим и loadingdone — иначе fonts.load
-// отработает по пустому набору и замки останутся в метриках Segoe
-const relockSoon = () => setTimeout(relockWidth, 50);
-document.fonts
-  .load('16px Allo', 'too lazy contacts projects peripherals extended')
-  .then(relockSoon);
-// ключи в скобках — Benzin, его тоже надо дождаться до замера замков
-document.fonts.load('16px Benzin', '{ ssh keys } { pgp key }').then(relockSoon);
-document.fonts.ready.then(relockSoon);
-document.fonts.addEventListener('loadingdone', relockSoon);
-window.addEventListener('load', relockSoon);
-
+// Кнопки поддерживают мышь, клавиатуру и ассистивные технологии.
+// Сообщения об ошибке оставляют полный текст доступным для ручного копирования.
+const copyStatus = document.querySelector('#copy-status');
 for (const el of document.querySelectorAll('.val')) {
-  el.addEventListener('click', () => {
-    navigator.clipboard.writeText(el.dataset.copy).then(() => {
-      const was = el.textContent;
-      el.textContent = 'copied!';
-      setTimeout(() => { el.textContent = was; }, 900);
-    });
+  const display = el.querySelector('[data-display]');
+  const original = display.textContent;
+  let resetTimer;
+  el.addEventListener('click', async () => {
+    clearTimeout(resetTimer);
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(el.dataset.copy);
+      display.textContent = 'copied!';
+      copyStatus.textContent = 'Copied to clipboard.';
+    } catch (error) {
+      display.textContent = original;
+      copyStatus.textContent = 'Could not copy. Select and copy manually: ' + el.dataset.copy;
+    }
+    resetTimer = setTimeout(() => { display.textContent = original; }, 900);
   });
 }
+document.documentElement.classList.add('js');
 
 // камуфляж: те же 9 SVG-шаблонов пятен и 50 расстановок, что были в
 // статичной картинке. Каждое пятно плавно (smoothstep, 10–24 с) гуляет

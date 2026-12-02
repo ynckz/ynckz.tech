@@ -41,6 +41,11 @@ jobs:
           test -f public/favicon.webp
           test -f public/ogcontacts.webp
 
+      - name: Check interactions and rendered markup
+        run: |
+          node tests/copy-controls.test.js
+          python3 tests/check-rendered.py public/index.html
+
       - name: Check page budget
         run: |
           python3 - <<'PY'

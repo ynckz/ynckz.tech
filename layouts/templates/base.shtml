@@ -94,6 +94,8 @@ body{
   font-size:12px;line-height:12px;
 }
 .topnav a{color:var(--white);text-decoration:none}
+.soon{color:var(--muted)}
+.soon-note{font-size:.85em}
 
 .frame{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 /* линии как в Figma: высота 0 в раскладке, сама полоска 2px рисуется ::before.
@@ -130,7 +132,19 @@ h2{font-family:"Benzin","Segoe UI",system-ui,sans-serif;font-size:20px;line-heig
 .row .slash{color:var(--muted);opacity:0}
 .row:hover .slash{opacity:1}
 .row .label{color:var(--label);text-decoration:none}
-.row .val{color:var(--white);opacity:.9;cursor:pointer}
+.row .val{
+  color:var(--white);opacity:.9;cursor:pointer;
+  appearance:none;border:0;padding:0;background:none;
+  font:inherit;line-height:inherit;text-align:left;text-decoration:underline dotted;text-underline-offset:3px;max-width:100%;overflow-wrap:anywhere;
+  display:none;
+}
+.js .row .val{display:inline}
+.js .no-js-value{display:none}
+a:focus-visible,.val:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.copy-status{position:fixed;bottom:8px;left:8px;max-width:calc(100% - 16px);overflow-wrap:anywhere;background:var(--card-bg);color:var(--white);z-index:1}
+.copy-status:not(:empty){padding:8px;border:1px solid var(--card-line);border-radius:4px}
+.no-js-value{overflow-wrap:anywhere}
 .row .icon{flex-shrink:0;opacity:.9}
 
 /* эмодзи-картинки вместо системного юникода */
