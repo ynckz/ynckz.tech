@@ -71,10 +71,11 @@
     //
     .money_title = "{spend money here}",
     .money = [
-        .{ .service = "TRC",       .url = "",                                               .value = "TF7gbjJ...rSoYq3",                       .copy = "TF7gbjJEEkjys4UvZ4cAHGSjgK3RrSoYq3",                   .icon = "rat" },
-        .{ .service = "ETH",       .url = "",                                               .value = "0x4Ead1...31735F",                       .copy = "0x4Ead1F5642F1d9Bd015926a14432B7110331735F",            .icon = "zombie" },
-        .{ .service = "GRAM",      .url = "",                                               .value = "UQBxU6...yNckz",                         .copy = "UQBxU6y4Mk5RBRIhRvXqgNE1au6vG45PhWgmPlUOqZvyNckz",   .icon = "coldface" },
-        .{ .service = "xrocket",   .url = "https://t.me/xrocket?start=inv_PK5hZXtUXEmoBDZ", .value = "t.me/xrocket?start=inv_PK5hZXtUXEmoBDZ", .copy = "https://t.me/xrocket?start=inv_PK5hZXtUXEmoBDZ",     .icon = "bags" },
+        .{ .service = "TRC",     .url = "",                                               .value = "THh269d...dMsdPY",                       .copy = "THh269dWzx7EornzKeFK9pNunrcedMsdPY",               .icon = "rat" },
+        .{ .service = "ETH",     .url = "",                                               .value = "0xaE893...3C0bB2",                       .copy = "0xaE8931ed57D8630ba8BeF5D6817abbB80a3C0bB2",       .icon = "zombie" },
+        .{ .service = "GRAM",    .url = "",                                               .value = "UQBxU6y...yNckz",                        .copy = "UQBxU6y4Mk5RBRIhRvXqgNE1au6vG45PhWgmPlUOqZvyNckz", .icon = "coldface" },
+        .{ .service = "xrocket", .url = "https://t.me/xrocket?start=inv_PK5hZXtUXEmoBDZ", .value = "t.me/xrocket?start=inv_PK5hZXtUXEmoBDZ", .copy = "https://t.me/xrocket?start=inv_PK5hZXtUXEmoBDZ",   .icon = "bags" },
+        .{ .service = "BTC",     .url = "",                                               .value = "bc1qxlp...czdunk",                       .copy = "bc1qxlpa8rxt60ek0uwarxt3jmefzcpq8nlkczdunk",       .icon = "rat" },
     ],
 
     //
