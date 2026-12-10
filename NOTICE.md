@@ -29,11 +29,27 @@ Steins;Gate). Источник — пост [@DailySteinsGate](https://x.com/Dai
 
 ## Шрифты
 
-**Benzin** — `font-source/benzin-*.ttf`, `assets-src/fonts/benzin-*.woff2`.
+**Allo** — `assets-src/fonts/allo-*.woff2`. Оригинальный Allo © 2026 Josh Puckett
+(<https://allo.joshpuckett.me/>, <https://github.com/joshpuckett/allo>),
+кириллица © 2026 Degroshi (<https://github.com/degroshi>), часть глифов из
+Inter © 2016 The Inter Project Authors. Кириллицу добавили в исходники Allo
+в PR #8 (<https://github.com/joshpuckett/allo/pull/8>, ветка `degroshi:cyrillic`,
+коммит `9623d58`). Сабсеты собраны из модифицированной версии: контуры, метрики
+и кернинг растянуты по горизонтали на 25%, чтобы ширина текста совпадала с
+макетом, набранным Benzin. Инструмент, растянутые исходники и релиз —
+<https://github.com/ynckz/allo> (ветка `wide`, коммит `674ca88`);
+там же семейство называется «Allo Wide». Это производная работа по OFL, имя
+шрифта не зарезервировано. Лицензия SIL Open Font License 1.1, текст —
+`font-source/OFL-Allo.txt`. MIT на шрифт не распространяется; OFL разрешает
+использование, изменение и встраивание, но не продажу шрифта отдельно.
+
+**Benzin** — `font-source/benzin-regular.ttf`,
+`assets-src/fonts/benzin-regular.woff2`. © Roman Postovoy (Supremat).
 Free for Personal Use (см. `font-source/info.txt`,
 источник: <https://fontlot.com/benzin-font-family/>). Лицензия MIT на шрифт
 не распространяется, права у автора шрифта. Для коммерческого использования
-или распространения вне личного проекта нужна отдельная лицензия.
+или распространения вне личного проекта нужна отдельная лицензия. На сайте
+Benzin набран только текст в фигурных скобках (`{contacts}`, `{ age key }` …).
 
 **Nova Mono** — `font-source/novamono.ttf`,
 `assets-src/fonts/novamono-regular.woff2`. SIL Open Font License 1.1,

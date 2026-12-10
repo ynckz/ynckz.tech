@@ -1,0 +1,17 @@
+Source:  https://github.com/joshpuckett/allo (v1.2.4, commit 0a42757)
+         Cyrillic is upstream since v1.2.0 (88b8a7b, issue #12);
+         the original Cyrillic work was PR #8 / degroshi:cyrillic.
+Fork:    https://github.com/ynckz/allo (branch wide-1.2, release v2.0-wide)
+Files:   fonts/otf/AlloWide-Medium.otf, fonts/otf/AlloWide-Bold.otf
+License: SIL Open Font License 1.1 (OFL.txt in the fork)
+Wide:    1.25x X scale of outlines, advances, anchors and kerning,
+         upright only (tools/wide/widen.py)
+Digits:  extra 1.2x on 0-9 (total 1.5x upstream), incl. digit kerning
+         (tools/wide/digit_scale.py)
+Kern:    ('e','three') tightened to the average e-to-digit gap:
+         -69 Medium, -73 Bold (tools/wide/tighten.py)
+Rebuild: python tools/wide/make.py in the fork
+
+Notes:  OTF/UFO sources are not kept in this repo. What the page loads are the
+        woff2 subsets in assets-src/fonts/, cut from the fork's final sources.
+        The site itself builds without fontTools.

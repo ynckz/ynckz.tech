@@ -53,8 +53,9 @@ def main() -> int:
 
     # --- шрифты ---
     fonts = [
+        ("Allo", 500, SRC / "fonts" / "allo-medium.woff2"),
+        ("Allo", 700, SRC / "fonts" / "allo-bold.woff2"),
         ("Benzin", 400, SRC / "fonts" / "benzin-regular.woff2"),
-        ("Benzin", 500, SRC / "fonts" / "benzin-medium.woff2"),
         ("Nova Mono", 400, SRC / "fonts" / "novamono-regular.woff2"),
     ]
     for family, weight, path in fonts:
