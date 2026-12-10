@@ -30,18 +30,19 @@ Steins;Gate). Источник — пост [@DailySteinsGate](https://x.com/Dai
 ## Шрифты
 
 **Allo** — `assets-src/fonts/allo-*.woff2`. Оригинальный Allo © 2026 Josh Puckett
-(<https://allo.joshpuckett.me/>, <https://github.com/joshpuckett/allo>),
+(<https://allo.joshpuckett.me/>, <https://github.com/joshpuckett/allo>, v1.2.4),
 кириллица © 2026 Degroshi (<https://github.com/degroshi>), часть глифов из
-Inter © 2016 The Inter Project Authors. Кириллицу добавили в исходники Allo
-в PR #8 (<https://github.com/joshpuckett/allo/pull/8>, ветка `degroshi:cyrillic`,
-коммит `9623d58`). Сабсеты собраны из модифицированной версии: контуры, метрики
-и кернинг растянуты по горизонтали на 25%, чтобы ширина текста совпадала с
-макетом, набранным Benzin. Инструмент, растянутые исходники и релиз —
-<https://github.com/ynckz/allo> (ветка `wide`, коммит `674ca88`);
-там же семейство называется «Allo Wide». Это производная работа по OFL, имя
-шрифта не зарезервировано. Лицензия SIL Open Font License 1.1, текст —
-`font-source/OFL-Allo.txt`. MIT на шрифт не распространяется; OFL разрешает
-использование, изменение и встраивание, но не продажу шрифта отдельно.
+Inter © 2016 The Inter Project Authors. Кириллица в апстриме с v1.2.0
+(изначально PR #8 <https://github.com/joshpuckett/allo/pull/8>). Сабсеты собраны
+из модифицированной версии: контуры, метрики и кернинг растянуты по горизонтали
+на 25%, цифры ещё на 20%, пара `e/3` подтянута — чтобы ширина текста совпадала
+с макетом, набранным Benzin. Исходники, скрипты и релиз —
+<https://github.com/ynckz/allo> (ветка `wide-1.2`,
+<https://github.com/ynckz/allo/releases/tag/v2.0-wide>); семейство называется
+«Allo Wide». Это производная работа по OFL, имя шрифта не зарезервировано.
+Лицензия SIL Open Font License 1.1, текст — `font-source/OFL-Allo.txt`.
+MIT на шрифт не распространяется; OFL разрешает использование, изменение
+и встраивание, но не продажу шрифта отдельно.
 
 **Benzin** — `font-source/benzin-regular.ttf`,
 `assets-src/fonts/benzin-regular.woff2`. © Roman Postovoy (Supremat).
